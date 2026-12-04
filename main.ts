@@ -44,6 +44,23 @@
 // moved the meeting, so the apology is delivered to its cause. The
 // payoff "by being on time" lands in the last words as the paradox
 // itself. No pun on "late", no traffic/alarm/sleep, no label payoff.
+//
+// v2 REVISION (4 Dec, per mock judge #1 verdict on v1: 18/25 SKIP):
+//   Judge rejected the builder's 20/25 (C2 4→3, C3 4→3). Findings: the
+//   payoff "by being on time" is a DEDUCTIVE CONCLUSION of the setup,
+//   not a surprise — once "moved the 9 a.m. to 8:30" is read, the result
+//   is fully implied, so C2 caps at 3; "you moved…" is an ACCUSATION to
+//   the manager (passive-aggressive, would not really be said that way),
+//   so C3 is 3; the "schedule changed" frame is crowded, so C5 is 3.
+//   The judge also found the RUNNER-UP (badge-job, "they offered me a
+//   job") actually STRONGER (~19–20/25): its payoff is a NEW concrete
+//   event in the last words — but its mechanism has a hole (why would a
+//   wrong office offer a job?). v2 fixes that hole: the badge IS the
+//   credential — it opens the wrong office, whose people assume the
+//   speaker belongs there and hire him on the spot, before he even
+//   finds his own office. New candidate "badge-hired" replaces the
+//   offer with the hiring itself, in the last words. v1 rescored to the
+//   judge's numbers (18/25).
 
 import { mkdirSync, writeFileSync } from "node:fs";
 
@@ -69,17 +86,30 @@ interface Candidate {
 
 const CANDIDATES: Candidate[] = [
   {
+    id: "badge-hired",
+    text: "Sorry I'm late — my badge opened the wrong office, and they hired me before I found my office.",
+    c1: 5, c1Why: "Names the lateness and the workplace (badge, office, hired).",
+    c2: 4, c2Why: "True reversal of the RESULT with a NEW concrete event in the last words: came to work at my office, got hired at the wrong one before finding mine. The badge is the mechanism — it is the credential that makes the wrong office assume he belongs and hire him on the spot — closing the gap mock judge #1 flagged in badge-job.",
+    c3: 4, c3Why: "Sayable deadpan to the manager, no accusation; concrete details: the badge and the wrong office. Human stake: the manager hears another company hired the speaker on the spot.",
+    c4: 4, c4Why: "97 chars, tight; payoff in the last words.",
+    c5: 3, c5Why: "'Wrong office/building' is a findable lateness frame; the on-the-spot hiring differentiates it, but a few entries may reach it.",
+    details: 3, // badge, wrong office, hired
+    punchKind: "reversal",
+    expectation: "A badge opens MY office.",
+    payoff: "'they hired me before I found my office' — the access tool delivers the speaker to a competitor who hires him on the spot.",
+  },
+  {
     id: "meeting-you",
     text: "Sorry I'm late — you moved the 9 a.m. to 8:30 to ‘respect everyone’s time’, so I missed it by being on time.",
     c1: 5, c1Why: "Names the lateness, the workplace (9 a.m. meeting), and the morning scramble in one breath.",
-    c2: 4, c2Why: "True reversal of the RESULT: being on time is exactly what made the speaker late — punctuality flips to lateness, and the payoff 'by being on time' lands in the last words as the paradox itself.",
-    c3: 4, c3Why: "Sayable deadpan to the manager holding the door, who is also the one who moved the meeting — the apology is delivered to its cause. Concrete details: 8:30 and the quoted corporate phrase 'respect everyone's time', a recognizable, slightly annoying office situation.",
+    c2: 3, c2Why: "Mock judge #1: only HALF a reversal — once 'moved the 9 a.m. to 8:30' is read, the result is fully implied; the payoff is a deductive conclusion of the setup, not a surprise. A paradox that makes the reader nod, not laugh.",
+    c3: 3, c3Why: "Mock judge #1: 'you moved…' is an accusation to the manager (passive-aggressive) — an employee would not really say it that way at the door. The quoted corporate phrase reads written, not spoken.",
     c4: 4, c4Why: "108 chars, one breath; the quoted phrase costs a few chars but IS the selling detail.",
-    c5: 3, c5Why: "Fresh — no traffic, alarm, or oversleeping — but 'the meeting' is a findable office frame, so a few of the 2,016 entries may reach the early-meeting angle.",
+    c5: 3, c5Why: "Fresh — no traffic, alarm, or oversleeping — but 'the meeting/schedule changed' is a crowded office frame, so several of the 2,016 entries may reach it.",
     details: 3, // 9 a.m., 8:30, quoted phrase
     punchKind: "reversal",
     expectation: "Being on time for the 9 a.m. means not being late.",
-    payoff: "'by being on time' — the speaker missed the meeting BECAUSE he was on time, and the manager moved it.",
+    payoff: "'by being on time' — the speaker missed the meeting BECAUSE he was on time, but the payoff only restates the setup's paradox.",
   },
   {
     id: "meeting-the",
